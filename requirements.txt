@@ -1,0 +1,48 @@
+# Core dependencies for paper processing pipeline
+
+# Data processing
+pandas>=2.1.0
+numpy>=1.26.0
+
+# Metadata normalization
+rapidfuzz>=3.0.0  # For deduplication by title similarity
+python-slugify>=8.0.0  # For generating paper IDs
+
+# JSON handling
+orjson>=3.9.10
+jsonschema>=4.20.0  # Draft 2020-12 for wearable design schema validation
+
+# Environment
+python-dotenv>=1.0.0  # Load .env for GITHUB_TOKEN etc.
+
+# API clients
+requests>=2.31.0  # For Unpaywall API and PDF downloads
+# pyalex>=1.0.0  # For OpenAlex DOI enrichment (uncomment when needed)
+# habanero>=1.0.0  # For Crossref API (uncomment when needed)
+
+# PDF processing
+pypdf>=3.0.0  # For PDF text extraction
+pymupdf>=1.23.0  # PyMuPDF for table extraction and layout analysis
+grobid-client-python>=0.0.8  # For GROBID XML parsing
+lxml>=5.0.0  # For XML/TEI parsing
+
+# Vector DB
+qdrant-client>=1.7.0  # For Qdrant vector database
+
+# ML/AI
+sentence-transformers>=2.2.0  # For cross-encoder reranking
+
+# Chunking
+tiktoken>=0.5.0  # For token counting in chunking
+
+# Evaluation metrics
+rouge-score>=0.1.2  # For ROUGE metrics (BioASQ official)
+bert-score>=0.3.13  # For BERTScore (semantic similarity)
+ragas>=0.1.0  # For RAG-specific metrics (faithfulness, relevancy, context precision/recall)
+datasets>=2.14.0  # Required by RAGAS
+
+# Google Generative AI
+google-generativeai>=0.3.0
+
+# Anthropic Claude (design pipeline when DESIGN_LLM_PROVIDER=claude)
+anthropic>=0.39.0

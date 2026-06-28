@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Chat Agent — GPT Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">⚡</div>
+                    <div class="logo-text">
+                        <span class="logo-title">GPT Lab</span>
+                        <span class="logo-subtitle">Design Agent</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status badges -->
+            <div class="status-section" id="status-section">
+                <div class="status-badge" id="status-badge">
+                    <span class="status-dot"></span>
+                    <span>Connecting...</span>
+                </div>
+            </div>
+
+            <!-- Agent mode toggle -->
+            <div class="sidebar-section">
+                <h3 class="section-title">Agent Mode</h3>
+                <div class="agent-mode-toggle">
+                    <button class="agent-mode-btn active" id="btn-mode-full" title="Full wearables design agent">
+                        <span class="btn-icon">⚡</span> Full Agent
+                    </button>
+                    <button class="agent-mode-btn" id="btn-mode-materials" title="Materials-only design agent">
+                        <span class="btn-icon">🧪</span> Materials
+                    </button>
+                    <button class="agent-mode-btn" id="btn-mode-wearables"
+                        title="Scaffold wearable from materials design">
+                        <span class="btn-icon">⌚</span> Wearables
+                    </button>
+                    <button class="agent-mode-btn" id="btn-mode-code"
+                        title="Code generation agent">
+                        <span class="btn-icon">💻</span> Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- Design panel -->
+            <div class="sidebar-section">
+                <h3 class="section-title">Design</h3>
+                <div class="design-actions">
+                    <button class="btn btn-outline" id="btn-load" title="Load existing design JSON">
+                        <span class="btn-icon">📂</span> Load Design
+                    </button>
+                    <button class="btn btn-outline" id="btn-show" title="View current design details" disabled>
+                        <span class="btn-icon">📋</span> View Design
+                    </button>
+                    <button class="btn btn-outline" id="btn-export" title="Export design as JSON" disabled>
+                        <span class="btn-icon">💾</span> Export JSON
+                    </button>
+                    <button class="btn btn-primary" id="btn-generate-code" title="Generate firmware from design"
+                        disabled style="margin-top: 10px; width: 100%;">
+                        <span class="btn-icon">💻</span> Generate Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- Provider info -->
+            <div class="sidebar-section">
+                <h3 class="section-title">Providers</h3>
+                <div class="provider-list" id="provider-list">
+                    <div class="provider-item">
+                        <span class="provider-label">Intent</span>
+                        <span class="provider-value" id="prov-classifier">—</span>
+                    </div>
+                    <div class="provider-item">
+                        <span class="provider-label">Q&A</span>
+                        <span class="provider-value" id="prov-chat">—</span>
+                    </div>
+                    <div class="provider-item">
+                        <span class="provider-label">Design</span>
+                        <span class="provider-value" id="prov-design">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-ghost btn-sm" id="btn-export-chat">Export Chat</button>
+                <button class="btn btn-ghost btn-sm" id="btn-clear-chat">Clear Chat</button>
+            </div>
+        </aside>
+
+        <!-- Main chat area -->
+        <main class="main">
+            <!-- Top bar -->
+            <header class="topbar">
+                <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">☰</button>
+                <div class="topbar-title">
+                    <h1>Design Chat</h1>
+                    <span class="design-indicator" id="design-indicator">No design loaded</span>
+                </div>
+            </header>
+
+            <!-- Messages -->
+            <div class="chat-messages" id="chat-messages">
+                <div class="welcome-card" id="welcome-card">
+                    <div class="welcome-icon">🔬</div>
+                    <h2>⚡ Wearable Device Design Agent</h2>
+                    <p>Load an existing design to ask questions about it, or describe what you'd like to design.</p>
+                    <div class="welcome-actions">
+                        <button class="btn btn-primary" id="btn-welcome-load">Load a Design</button>
+                        <span class="welcome-or">or start chatting below</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input area -->
+            <div class="chat-input-area">
+                <!-- File chips area -->
+                <div class="attached-files" id="attached-files" style="display: none;"></div>
+
+                <div class="input-container">
+                    <input type="file" id="file-upload-input" multiple style="display: none;">
+                    <button class="attach-btn" id="btn-attach" title="Attach files (CSV, TXT, etc.)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+                            </path>
+                        </svg>
+                    </button>
+
+                    <textarea id="chat-input"
+                        placeholder="Ask a question, describe a design, or attach files for code generation..."
+                        rows="1"></textarea>
+
+                    <button class="send-btn" id="btn-send" title="Send message">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-hint">
+                    Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line
+                </div>
+            </div>
+        </main>
+
+        <!-- Design detail panel (slides in) -->
+        <div class="design-panel" id="design-panel">
+            <div class="design-panel-header">
+                <h2>Design Details</h2>
+                <button class="btn btn-ghost btn-sm" id="btn-close-design">✕</button>
+            </div>
+            <div class="design-panel-content" id="design-panel-content">
+                <!-- Filled dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load design modal -->
+    <div class="modal-overlay" id="load-modal">
+        <div class="modal">
+            <h2>Load Design</h2>
+            <p>Upload a design JSON file or enter a local path:</p>
+
+            <div style="margin-bottom: 1rem;">
+                <input type="file" id="load-file-input" accept=".json" style="display: none;">
+                <button class="btn btn-outline" id="btn-load-filepicker" style="width: 100%;">Browse for JSON
+                    File...</button>
+            </div>
+
+            <p style="text-align: center; margin-bottom: 0.5rem; font-size: 0.8rem; color: var(--text-light);">— OR —
+            </p>
+
+            <input type="text" id="load-path-input" placeholder="/path/to/design.json" class="text-input">
+
+            <div class="modal-actions" style="margin-top: 1rem;">
+                <button class="btn btn-ghost" id="btn-load-cancel">Cancel</button>
+                <button class="btn btn-primary" id="btn-load-confirm">Load Path</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm design modal -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal">
+            <h2>Generate New Design?</h2>
+            <p id="confirm-prompt-text"></p>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="btn-confirm-cancel">Cancel</button>
+                <button class="btn btn-primary" id="btn-confirm-yes">Generate</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Code Viewer Modal -->
+    <div class="modal-overlay" id="code-modal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h2>Generated Code</h2>
+                <button class="btn btn-ghost btn-sm" id="btn-close-code">✕</button>
+            </div>
+
+            <div class="code-viewer-container">
+                <div class="code-viewer-sidebar" id="code-file-list">
+                    <!-- File tabs injected here -->
+                </div>
+                <div class="code-viewer-content">
+                    <pre><code id="code-display-area">Select a file to view...</code></pre>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="btn-code-done">Done</button>
+                <button class="btn btn-primary" id="btn-code-download">Download All (.zip)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

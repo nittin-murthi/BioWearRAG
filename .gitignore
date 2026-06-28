@@ -1,0 +1,55 @@
+# Environment and secrets (never commit)
+.env
+.env.local
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Build / cache
+*.egg-info/
+dist/
+build/
+
+# Core app upload exclusions
+.env
+.env.local
+*.env
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+.venv/
+venv/
+env/
+.venv-*/
+
+.DS_Store
+.idea/
+.vscode/
+
+.understand-anything/
+
+# Bulk/generated data and corpora
+data/chunks/
+data/papers/pdfs/
+data/papers/parsed_tei/
+data/parsed/datasheets/
+data/raw/fabrication_sources/
+*.log
+.embedding_checkpoint_*
+
+# Large downloaded/test datasets
+test-code-gen-2/
+test-code-gen-2-duplicate/

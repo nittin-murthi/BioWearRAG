@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WearableDeviceDesign",
+  "type": "object",
+  "required": [
+    "application",
+    "sensing",
+    "signal_processing",
+    "hardware",
+    "power",
+    "materials",
+    "fabrication",
+    "citations"
+  ],
+  "properties": {
+    "software": {
+      "type": "object",
+      "properties": {
+        "requires_code": {
+          "type": "boolean",
+          "description": "True if the design requires writing code (e.g. firmware, scripts)"
+        },
+        "description": {
+          "type": "string",
+          "description": "High-level description of the required software features"
+        }
+      }
+    },
+    "application": {
+      "type": "object",
+      "required": [
+        "use_case",
+        "wear_location",
+        "target_wear_time_hours"
+      ],
+      "properties": {
+        "use_case": {
+          "type": "string"
+        },
+        "wear_location": {
+          "type": "string"
+        },
+        "target_wear_time_hours": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "sensing": {
+      "type": "object",
+      "required": [
+        "signals",
+        "sampling_rate_hz"
+      ],
+      "properties": {
+        "signals": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "signal_type",
+              "sensor_type"
+            ],
+            "properties": {
+              "signal_type": {
+                "type": "string"
+              },
+              "sensor_type": {
+                "type": "string"
+              },
+              "sensor_part": {
+                "type": "string"
+              },
+              "range": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sampling_rate_hz": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "signal_processing": {
+      "type": "object",
+      "required": [
+        "pipeline"
+      ],
+      "properties": {
+        "pipeline": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "step",
+              "parameters"
+            ],
+            "properties": {
+              "step": {
+                "type": "string"
+              },
+              "parameters": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "required": [
+        "mcu",
+        "wireless"
+      ],
+      "properties": {
+        "mcu": {
+          "type": "string"
+        },
+        "wireless": {
+          "type": "string"
+        },
+        "adc_bits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memory_kb": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "power": {
+      "type": "object",
+      "required": [
+        "battery_capacity_mAh",
+        "estimated_average_current_mA",
+        "estimated_runtime_hours"
+      ],
+      "properties": {
+        "battery_capacity_mAh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "estimated_average_current_mA": {
+          "type": "number",
+          "minimum": 0
+        },
+        "estimated_runtime_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "power_breakdown": {
+          "type": "array",
+          "description": "Subsystem current breakdown; required for numeric grounding",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subsystem": {
+                "type": "string"
+              },
+              "current_mA": {
+                "type": "number",
+                "minimum": 0
+              },
+              "duty_cycle": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "required": [
+        "skin_contact_layer",
+        "substrate",
+        "encapsulation"
+      ],
+      "properties": {
+        "skin_contact_layer": {
+          "type": "string"
+        },
+        "substrate": {
+          "type": "string"
+        },
+        "encapsulation": {
+          "type": "string"
+        },
+        "thickness_um": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_strain_percent": {
+          "type": "number",
+          "minimum": 0
+        },
+        "electrode_material": {
+          "type": "string",
+          "description": "e.g. Ag/AgCl, conductive polymer, carbon, PEDOT"
+        },
+        "electrode_type": {
+          "type": "string",
+          "description": "hydrogel, dry, or wet electrode strategy"
+        },
+        "impedance_target_kohm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Target skin-electrode impedance"
+        },
+        "motion_artifact_mitigation": {
+          "type": "string",
+          "description": "Mechanical or signal strategy for motion artifact"
+        }
+      }
+    },
+    "fabrication": {
+      "type": "object",
+      "required": [
+        "process_steps"
+      ],
+      "properties": {
+        "substrate_stack": {
+          "type": "string"
+        },
+        "interconnect_plan": {
+          "type": "string"
+        },
+        "process_steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "equipment_needed": {
+          "type": "array",
+          "description": "Equipment and instruments required for the fabrication process",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "purpose"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Equipment name (e.g. vacuum desiccator, hot plate, micropipette)"
+              },
+              "purpose": {
+                "type": "string",
+                "description": "What the equipment is used for in the fabrication process"
+              },
+              "specifications": {
+                "type": "string",
+                "description": "Key specs or settings (e.g. temperature range, precision, capacity)"
+              }
+            }
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "chunk_id",
+          "quote"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "chunk_id": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "description": "Hard design limits that must be met",
+      "properties": {
+        "max_current_mA": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_thickness_um": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_strain_percent": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_snr_db": {
+          "type": "number"
+        },
+        "max_impedance_kohm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "description": "Explicit assumptions with risk",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failure_modes": {
+      "type": "array",
+      "description": "Identified failure modes (motion artifact, sweat, delamination, ESD, lead-off, etc.)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "mitigation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "array",
+      "description": "How requirements and failure modes are tested",
+      "items": {
+        "type": "object",
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "description": "Evidence map: each key claim must be derived, cited, or assumed with risk",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "provenance"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "e.g. power.estimated_average_current_mA"
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "derived",
+              "cited",
+              "assumed"
+            ]
+          },
+          "calculation": {
+            "type": "string",
+            "description": "For derived: e.g. sum(breakdown[].current_mA * duty_cycle)"
+          },
+          "chunk_id": {
+            "type": "string",
+            "description": "For cited: supporting chunk"
+          },
+          "quote_snippet": {
+            "type": "string",
+            "description": "For cited: excerpt containing the number/claim"
+          },
+          "risk": {
+            "type": "string",
+            "description": "For assumed: e.g. high, medium, low"
+          }
+        }
+      }
+    }
+  }
+}
